@@ -1,3 +1,5 @@
+export const BLOGSPOT_FAVICON_PATH = '/assets/aistudio/Favicon_4ba78456.png';
+
 export interface BuiltAssetEntries {
   scripts: string[];
   styles: string[];
@@ -56,6 +58,19 @@ export function buildBlogspotEmbedJs(
     }
   } catch (e) {}
 
+  var faviconUrl = ${JSON.stringify(`${cleanOrigin}${BLOGSPOT_FAVICON_PATH}`)};
+  var iconLink = document.querySelector('link[rel="icon"]');
+  if (iconLink) {
+    iconLink.setAttribute('type', 'image/png');
+    iconLink.setAttribute('href', faviconUrl);
+  } else {
+    iconLink = document.createElement('link');
+    iconLink.rel = 'icon';
+    iconLink.type = 'image/png';
+    iconLink.href = faviconUrl;
+    document.head.appendChild(iconLink);
+  }
+
   var styleUrls = ${JSON.stringify(styleUrls)};
   for (var i = 0; i < styleUrls.length; i++) {
     var href = styleUrls[i];
@@ -93,7 +108,8 @@ export function buildBlogspotEmbedJs(
 }
 
 export function buildBloggerThemeXml(serverOrigin: string): string {
-  const cleanOrigin = (serverOrigin || 'https://YOUR-CLOUD-RUN-URL.run.app').replace(/\/+$/, '');
+  const cleanOrigin = (serverOrigin || 'https://jeestudio.onrender.com').replace(/\/+$/, '');
+  const faviconUrl = `${cleanOrigin}${BLOGSPOT_FAVICON_PATH}`;
 
   return `<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
@@ -102,6 +118,9 @@ export function buildBloggerThemeXml(serverOrigin: string): string {
     <meta charset='UTF-8'/>
     <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
     <b:include data='blog' name='all-head-content'/>
+    <link href='${faviconUrl}' rel='icon' sizes='any' type='image/png'/>
+    <link href='${faviconUrl}' rel='shortcut icon' type='image/png'/>
+    <link href='${faviconUrl}' rel='apple-touch-icon'/>
     <title><data:blog.pageTitle/></title>
     <meta content='#120F0D' name='theme-color'/>
     <link href='https://fonts.googleapis.com' rel='preconnect'/>
